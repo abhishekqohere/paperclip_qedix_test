@@ -63,7 +63,6 @@ export function teamsCatalogRoutes(db: Db) {
   }
 
   router.get("/teams/catalog", async (req, res) => {
-    assertAuthenticated(req);
     const query = catalogTeamListQuerySchema.parse({
       kind: firstQueryString(req.query.kind),
       category: firstQueryString(req.query.category),
