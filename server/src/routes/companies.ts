@@ -375,6 +375,10 @@ export function companyRoutes(db: Db, storage?: StorageService, options?: Compan
     res.json(filtered);
   });
 
+  router.get("/internal-summary", async (_req, res) => {
+    res.json(await svc.list());
+  });
+
   // Common malformed path when companyId is empty in "/api/companies/{companyId}/issues".
   router.get("/issues", (_req, res) => {
     res.status(400).json({
