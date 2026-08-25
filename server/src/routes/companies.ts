@@ -1258,7 +1258,6 @@ export function companyRoutes(db: Db, storage?: StorageService, options?: Compan
 
   router.post("/:companyId/archive", async (req, res) => {
     const companyId = req.params.companyId as string;
-    assertCompanyAccess(req, companyId);
     assertBoard(req);
     const company = await svc.archive(companyId, getActorInfo(req));
     if (!company) {
